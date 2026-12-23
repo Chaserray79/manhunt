@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Manhunt</title>
+<link rel="stylesheet" href="/leaflet.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="toast" role="status"></div>
+
+<section id="home" class="screen">
+  <div class="card">
+    <h1>MAN<span>HUNT</span></h1>
+    <label>Username <input id="name" maxlength="16" autocomplete="nickname" placeholder="Your name"></label>
+    <button id="goCreate" class="primary">Create match</button>
+    <div class="or">or join one</div>
+    <label>Match code <input id="joinCode" maxlength="5" autocapitalize="characters" autocomplete="off" placeholder="ABC23"></label>
+    <button id="goJoin">Join match</button>
+    <p class="hint">Play with people you know. Watch for traffic and stay off private property.</p>
+  </div>
+</section>
+
+<section id="draw" class="screen" hidden>
+  <header><b>Draw the play zone</b><span>Tap the map to drop corners, in order around the edge. Drag a corner to move it.</span></header>
+  <div id="drawMap" class="map"></div>
+  <footer>
+    <button id="back">Back</button>
+    <button id="undo">Undo</button>
+    <button id="clear">Clear</button>
+    <button id="zoneDone" class="primary">Next</button>
+  </footer>
+</section>
+
+<section id="setup" class="screen" hidden>
+  <div class="card">
+    <h2>Match settings</h2>
+    <div id="newSettings"></div>
+    <button id="createMatch" class="primary">Get match code</button>
+    <button id="backDraw">Back to map</button>
+  </div>
+</section>
+
+<section id="lobby" class="screen" hidden>
+  <div class="card">
+    <p class="hint">Match code</p>
+    <div id="code" class="bigcode"></div>
+    <p id="gps" class="hint"></p>
+    <button class="openTracker">📍 Locked-phone tracking: <b class="trackStatus"></b></button>
+    <ul id="roster"></ul>
+    <details id="hostSettings"><summary>Change settings</summary><div id="lobbySettings"></div></details>
+    <p id="summary" class="hint"></p>
+    <button id="start" class="primary">Start match</button>
+    <p id="waiting" class="hint">Waiting for the creator to start…</p>
+    <button class="leave">Leave</button>
+  </div>
+</section>
+
+<section id="game" class="screen" hidden>
+  <header>
+    <div><span id="role"></span><b id="timer"></b></div>
+    <span id="sub"></span>
+  </header>
+  <div id="warning" hidden>Get back inside the zone!</div>
+  <button class="openTracker small">📍 Locked-phone tracking: <b class="trackStatus"></b></button>
+  <div id="gameMap" class="map"></div>
+  <footer>
+    <button id="centre">My spot</button>
+    <button id="showCode" class="primary">Show my code</button>
+    <button id="enterCode" class="primary">Catch a runner</button>
+    <button class="leave">Quit</button>
+  </footer>
+</section>
+
+<dialog id="trackerDialog">
+  <h2>Track while locked</h2>
+  <ol>
+    <li>Install <b>Traccar Client</b> (free):
+      <a href="https://apps.apple.com/app/traccar-client/id843156974" target="_blank" rel="noopener">iPhone</a> ·
+      <a href="https://play.google.com/store/apps/details?id=org.traccar.client" target="_blank" rel="noopener">Android</a></li>
+    <li>Come back here and tap <a id="setupLink" class="linkbutton">Set up the app</a></li>
+    <li>In the app, turn on <b>Continuous tracking</b>.</li>
+    <li>Allow location <b>Always</b> (iPhone) or <b>All the time</b> (Android). On Android also set the app's battery use to <b>Unrestricted</b>.</li>
+    <li>Come back here and wait for <b>connected ✓</b>.</li>
+  </ol>
+  <details>
+    <summary>Set up button did nothing? Type these in the app's settings</summary>
+    <p>Server URL<br><code id="trackUrl"></code></p>
+    <p>Device identifier<br><code id="trackId"></code></p>
+    <p>Location accuracy: high · Distance: 0 · Interval: 5<br>Stop detection: off (under advanced)</p>
+  </details>
+  <p class="hint"><b>Turn Continuous tracking off when you're done playing.</b></p>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<dialog id="codeDialog">
+  <p>Show this to the seeker who caught you</p>
+  <div id="myCode" class="bigcode"></div>
+  <form method="dialog"><button>Close</button></form>
+</dialog>
+
+<dialog id="catchDialog">
+  <form id="catchForm">
+    <p>Enter the runner's 4-digit code</p>
+    <input id="catchInput" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off">
+    <button class="primary">Catch</button>
+    <button type="button" id="catchCancel">Cancel</button>
+  </form>
+</dialog>
+
+<dialog id="overDialog">
+  <h2 id="result"></h2>
+  <p id="survivors"></p>
+  <p class="hint">Done playing? Turn off Continuous tracking in Traccar Client.</p>
+  <button id="again" class="primary">Play again</button>
+  <button class="leave">Leave</button>
+</dialog>
+
+<script src="/leaflet.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "manhunt",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node server.js", "test": "node test.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "leaflet": "^1.9.4", "ws": "^8.18.0" }
+}
